@@ -1,0 +1,106 @@
+/*
+ * Design themes. Design A is the default and needs no overrides: its values
+ * are the ones in globals.css. Each theme below changes colours, heading type
+ * and corner shapes only, so every page works in every theme.
+ * To add a theme: add a block here and an entry in src/lib/themes.ts.
+ */
+
+:root {
+  --theme-display: var(--font-jakarta);
+  --theme-heading-spacing: -0.02em;
+  --theme-button-radius: var(--radius-md);
+}
+
+/* B. Graphite: near-black, teal accent, square corners */
+[data-theme="b"] {
+  --color-deep: #090b10;
+  --color-navy: #12161f;
+  --color-blue: #1f6feb;
+  --color-cyan: #19d3c5;
+  --color-purple: #0b7f78;
+  --color-mist: #f4f5f7;
+  --color-body: #4a5261;
+  --color-line: #dfe2e8;
+  --theme-display: var(--font-manrope);
+  --theme-heading-spacing: -0.035em;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+  --radius-2xl: 4px;
+  --theme-button-radius: 2px;
+}
+
+/* C. Violet Bloom: purple-led, pills and soft panels */
+[data-theme="c"] {
+  --color-deep: #130b2e;
+  --color-navy: #1d1245;
+  --color-blue: #6d3df0;
+  --color-cyan: #4fd8f5;
+  --color-purple: #b02bd9;
+  --color-mist: #f8f6fd;
+  --color-body: #5a5672;
+  --color-line: #e6e0f3;
+  --theme-display: var(--font-sora);
+  --theme-heading-spacing: -0.03em;
+  --radius-md: 0.75rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --theme-button-radius: 9999px;
+}
+
+/* D. Boardroom: serif headings, slate blue, warm paper */
+[data-theme="d"] {
+  --color-deep: #0d1b2e;
+  --color-navy: #14263f;
+  --color-blue: #1a5fcc;
+  --color-cyan: #7cc4f0;
+  --color-purple: #1a5fcc;
+  --color-mist: #f6f4ef;
+  --color-body: #4e5866;
+  --color-line: #e2ded5;
+  --theme-display: var(--font-fraunces);
+  --theme-heading-spacing: -0.01em;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 6px;
+  --theme-button-radius: 3px;
+}
+
+[data-theme="d"] .grid-lines {
+  background-image: none;
+}
+
+[data-theme="b"] .grid-lines {
+  background-size: 96px 96px;
+}
+
+.btn {
+  border-radius: var(--theme-button-radius);
+}
+
+/* Thumbnails on /designs: no scrollbars or development badges */
+[data-embed="1"] {
+  scrollbar-width: none;
+}
+[data-embed="1"] nextjs-portal {
+  display: none;
+}
+
+/* Standard buttons placed on a dark surface (used by concepts with dark page heroes) */
+.on-dark .btn-primary {
+  background: #fff;
+  color: var(--color-navy);
+}
+.on-dark .btn-primary:hover {
+  background: var(--color-cyan);
+}
+.on-dark .btn-outline {
+  border-color: rgb(255 255 255 / 0.3);
+  color: #fff;
+}
+.on-dark .btn-outline:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--color-navy);
+}

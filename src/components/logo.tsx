@@ -45,14 +45,14 @@ export function Logo({
       <span className="flex flex-col leading-none">
         <span
           className={`font-logo text-[1.4rem] font-extrabold tracking-[0.16em] sm:text-[1.7rem] ${
-            onDark ? "text-white" : "text-navy"
+            onDark ? "text-white" : "text-[#101A3A]"
           }`}
           style={{ marginRight: "-0.16em" }}
         >
           LOTUS
         </span>
         <span
-          className={`mt-1 flex items-center gap-1 sm:mt-1.5 sm:gap-1.5 ${onDark ? "text-[#CDB0F7]" : "text-purple"}`}
+          className={`mt-1 flex items-center gap-1 sm:mt-1.5 sm:gap-1.5 ${onDark ? "text-[#CDB0F7]" : "text-[#8429D8]"}`}
         >
           <span aria-hidden="true" className="h-px flex-1 bg-current" />
           <span className="whitespace-nowrap font-logo-sub text-[0.36rem] font-semibold uppercase tracking-[0.2em] sm:text-[0.44rem]">

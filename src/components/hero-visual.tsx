@@ -8,21 +8,21 @@ const petals = [-66, -44, -22, 0, 22, 44, 66];
 
 // [x, y, size, colour, delay]
 const pixels: [number, number, number, string, number][] = [
-  [372, 170, 16, "#8429D8", 0],
-  [398, 142, 12, "#12BFE0", 0.6],
-  [352, 132, 10, "#1769E0", 1.2],
-  [424, 172, 9, "#8429D8", 1.8],
-  [420, 112, 12, "#8429D8", 0.3],
-  [388, 98, 8, "#12BFE0", 2.2],
-  [452, 138, 8, "#1769E0", 0.9],
-  [448, 84, 10, "#12BFE0", 1.5],
-  [414, 64, 7, "#8429D8", 2.6],
-  [478, 106, 6, "#8429D8", 0.2],
-  [476, 58, 8, "#1769E0", 1.1],
-  [442, 40, 5, "#12BFE0", 3],
-  [502, 80, 5, "#12BFE0", 1.9],
-  [500, 34, 6, "#8429D8", 0.7],
-  [468, 20, 4, "#1769E0", 2.4],
+  [372, 170, 16, "var(--color-purple)", 0],
+  [398, 142, 12, "var(--color-cyan)", 0.6],
+  [352, 132, 10, "var(--color-blue)", 1.2],
+  [424, 172, 9, "var(--color-purple)", 1.8],
+  [420, 112, 12, "var(--color-purple)", 0.3],
+  [388, 98, 8, "var(--color-cyan)", 2.2],
+  [452, 138, 8, "var(--color-blue)", 0.9],
+  [448, 84, 10, "var(--color-cyan)", 1.5],
+  [414, 64, 7, "var(--color-purple)", 2.6],
+  [478, 106, 6, "var(--color-purple)", 0.2],
+  [476, 58, 8, "var(--color-blue)", 1.1],
+  [442, 40, 5, "var(--color-cyan)", 3],
+  [502, 80, 5, "var(--color-cyan)", 1.9],
+  [500, 34, 6, "var(--color-purple)", 0.7],
+  [468, 20, 4, "var(--color-blue)", 2.4],
 ];
 
 const nodes: [number, number, string][] = [
@@ -42,18 +42,18 @@ export function HeroVisual() {
     >
       <defs>
         <linearGradient id="hv-stroke" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#1769E0" />
-          <stop offset="0.5" stopColor="#12BFE0" />
-          <stop offset="1" stopColor="#8429D8" />
+          <stop offset="0" stopColor="var(--color-blue)" />
+          <stop offset="0.5" stopColor="var(--color-cyan)" />
+          <stop offset="1" stopColor="var(--color-purple)" />
         </linearGradient>
         <linearGradient id="hv-fill" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#1769E0" stopOpacity="0.5" />
-          <stop offset="1" stopColor="#8429D8" stopOpacity="0.08" />
+          <stop offset="0" stopColor="var(--color-blue)" stopOpacity="0.5" />
+          <stop offset="1" stopColor="var(--color-purple)" stopOpacity="0.08" />
         </linearGradient>
         <radialGradient id="hv-glow" cx="0.5" cy="0.62" r="0.5">
-          <stop offset="0" stopColor="#1769E0" stopOpacity="0.45" />
-          <stop offset="0.6" stopColor="#8429D8" stopOpacity="0.12" />
-          <stop offset="1" stopColor="#8429D8" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--color-blue)" stopOpacity="0.45" />
+          <stop offset="0.6" stopColor="var(--color-purple)" stopOpacity="0.12" />
+          <stop offset="1" stopColor="var(--color-purple)" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -66,9 +66,9 @@ export function HeroVisual() {
         <circle cx="270" cy="300" r="255" strokeOpacity="0.06" />
       </g>
       <g className="animate-orbit" style={{ transformOrigin: "270px 300px" }}>
-        <circle cx="270" cy="95" r="4" fill="#12BFE0" />
-        <circle cx="475" cy="300" r="3" fill="#8429D8" />
-        <circle cx="120" cy="300" r="3" fill="#1769E0" />
+        <circle cx="270" cy="95" r="4" fill="var(--color-cyan)" />
+        <circle cx="475" cy="300" r="3" fill="var(--color-purple)" />
+        <circle cx="120" cy="300" r="3" fill="var(--color-blue)" />
       </g>
 
       {/* Connected capability nodes */}
@@ -79,7 +79,7 @@ export function HeroVisual() {
       </g>
       {nodes.map(([x, y, label]) => (
         <g key={label}>
-          <rect x={x - 5} y={y - 5} width="10" height="10" fill="#0B1430" stroke="url(#hv-stroke)" strokeWidth="1.5" />
+          <rect x={x - 5} y={y - 5} width="10" height="10" fill="var(--color-deep)" stroke="url(#hv-stroke)" strokeWidth="1.5" />
           <text
             x={x + (x < 270 ? -12 : 12)}
             y={y + 4}

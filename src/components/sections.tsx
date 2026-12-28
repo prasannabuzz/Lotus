@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { ArrowUpRight } from "lucide-react";
 import { formatDate, site, type Article, type Product, type Service } from "@/lib/content";
 import { Endorsement, ProductMark, ProductVisual } from "./product";

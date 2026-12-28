@@ -1,15 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Montserrat, Orbitron, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Inter, Manrope, Montserrat, Orbitron, Plus_Jakarta_Sans, Sora } from "next/font/google";
 import Script from "next/script";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
+import { ThemeBar } from "@/components/theme-bar";
 import { JsonLd } from "@/components/ui";
-import { brandAsset, site, siteUrl } from "@/lib/content";
+import { getActive, site, siteUrl } from "@/lib/content";
+import { PREVIEW_KEY } from "@/lib/themes";
 import { organizationSchema } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], display: "swap" });
+// Heading faces for the alternative designs (src/app/themes.css). Not preloaded: only the design in use downloads its font.
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap", preload: false });
+const sora = Sora({ variable: "--font-sora", subsets: ["latin"], display: "swap", preload: false });
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], display: "swap", preload: false });
 // Logo lettering only.
 const logoFont = Orbitron({ variable: "--font-orbitron", subsets: ["latin"], weight: ["800"], display: "swap" });
 const logoSubFont = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["600"], display: "swap" });
@@ -39,18 +43,26 @@ export const viewport: Viewport = { themeColor: "#0B1430" };
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
+// Runs before paint. "?theme=b" starts a design preview for this tab and "?theme=off" ends it.
+// Thumbnails on /designs pass "embed=1" so they never change the tab's own preview.
+const previewScript = `(function(){try{var q=new URLSearchParams(location.search),p=q.get("theme"),k="${PREVIEW_KEY}",e=q.get("embed")||window.self!==window.top,t=null;if(e){t=p}else{if(p==="off")sessionStorage.removeItem(k);else if(p)sessionStorage.setItem(k,p);t=sessionStorage.getItem(k)}if(t&&/^[a-z]$/.test(t))document.documentElement.dataset.theme=t;if(e)document.documentElement.dataset.embed="1"}catch(_){}})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const logoSrc = brandAsset("logo-mark");
-  const logoLightSrc = brandAsset("logo-mark-light");
+  const { design, theme } = getActive();
 
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable} ${logoFont.variable} ${logoSubFont.variable} antialiased`}>
-      <body className="flex min-h-screen flex-col">
-        <Header nav={site.nav} logoSrc={logoSrc} logoLightSrc={logoLightSrc} />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer logoSrc={logoSrc} logoLightSrc={logoLightSrc} />
+    <html
+      lang="en"
+      data-theme={theme}
+      suppressHydrationWarning
+      className={`${inter.variable} ${jakarta.variable} ${manrope.variable} ${sora.variable} ${fraunces.variable} ${logoFont.variable} ${logoSubFont.variable} antialiased`}
+    >
+      <body>
+        <Script id="design-preview" strategy="beforeInteractive">
+          {previewScript}
+        </Script>
+        {children}
+        <ThemeBar design={design} theme={theme} />
         <JsonLd data={organizationSchema()} />
         {gaId && (
           <>

@@ -11,6 +11,8 @@ import testimonialsJson from "../../content/testimonials.json";
 import careersJson from "../../content/careers.json";
 import workJson from "../../content/work.json";
 import partnershipsJson from "../../content/partnerships.json";
+import { DEFAULT_DESIGN, isDesignId, type DesignId } from "./designs";
+import { DEFAULT_THEME, isThemeId, type ThemeId } from "./themes";
 
 /* ---------- Types ---------- */
 
@@ -45,6 +47,10 @@ export type Service = {
   icon: string;
   summary: string;
   benefit: string;
+  /** The business problem this service answers, in a buyer's words. */
+  problem: string;
+  /** Outcome group: build, run or grow. */
+  outcome: string;
   overview: string;
   items: string[];
   challenges: string[];
@@ -130,6 +136,20 @@ export function brandAsset(basename: string): string | null {
     if (fs.existsSync(file)) return `/brand/${basename}.${ext}`;
   }
   return null;
+}
+
+/* ---------- Design in use (content/theme.json) ---------- */
+
+/** The layout concept and colour theme in use. Read from disk so a change made on /designs shows without a restart. */
+export function getActive(): { design: DesignId; theme: ThemeId } {
+  let saved: { design?: unknown; theme?: unknown } = {};
+  try {
+    saved = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "theme.json"), "utf8"));
+  } catch {}
+  return {
+    design: isDesignId(saved.design) ? saved.design : DEFAULT_DESIGN,
+    theme: isThemeId(saved.theme) ? saved.theme : DEFAULT_THEME,
+  };
 }
 
 /* ---------- Articles (content/insights/*.md) ---------- */

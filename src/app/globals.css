@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./themes.css";
 
 @theme {
   --color-navy: #101a3a;
@@ -29,7 +30,7 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--theme-display), var(--font-inter), ui-sans-serif, sans-serif;
   --font-logo: var(--font-orbitron), var(--font-jakarta), sans-serif;
   --font-logo-sub: var(--font-montserrat), var(--font-inter), sans-serif;
 }
@@ -46,9 +47,9 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-display);
+  font-family: var(--theme-display), var(--font-inter), ui-sans-serif, sans-serif;
   color: var(--color-navy);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--theme-heading-spacing);
 }
 
 ::selection {

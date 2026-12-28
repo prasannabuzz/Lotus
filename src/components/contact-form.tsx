@@ -2,7 +2,8 @@
 
 import { useActionState, useEffect, useRef, useSyncExternalStore } from "react";
 import { ArrowRight, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
-import { submitInquiry, type ContactState } from "@/app/contact/actions";
+import Link from "./site-link";
+import { submitInquiry, type ContactState } from "@/site/contact-actions";
 
 const budgets = ["Not sure yet", "Under USD 5,000", "USD 5,000 to 20,000", "USD 20,000 to 50,000", "Above USD 50,000"];
 
@@ -168,15 +169,15 @@ export function ContactForm({ services }: { services: { slug: string; title: str
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-sm text-sm leading-relaxed text-body/80">
           We use these details only to respond to your inquiry. See our{" "}
-          <a href="/privacy" className="font-medium text-blue underline-offset-4 hover:underline">
+          <Link href="/privacy" className="font-medium text-blue underline-offset-4 hover:underline">
             Privacy Policy
-          </a>
+          </Link>
           .
         </p>
         <button
           type="submit"
           disabled={pending}
-          className="group inline-flex items-center justify-center gap-2 rounded-md bg-blue px-7 py-4 font-semibold text-white transition-colors hover:bg-navy disabled:cursor-wait disabled:opacity-70"
+          className="btn group inline-flex items-center justify-center gap-2 rounded-md bg-blue px-7 py-4 font-semibold text-white transition-colors hover:bg-navy disabled:cursor-wait disabled:opacity-70"
         >
           {pending ? (
             <>

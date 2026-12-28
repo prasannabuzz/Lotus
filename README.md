@@ -47,3 +47,35 @@ Place files in `/public/brand`:
 - Product logos: add the file, then set `"logo": "/brand/yatrahyve.svg"` in `products.json`. Set each product's `accent`, `accentSoft` and `url` there too
 
 Because content is plain JSON and Markdown in the repository, a Git-based CMS (for example Decap CMS or Keystatic) can be added later to give non-technical editors a form interface, with no database or hosting cost.
+
+## Designs: layouts and colours
+
+The site has four **layout concepts** and four **colour themes**. They are chosen separately, and any theme works with any layout.
+
+| Concept | Layout |
+|---|---|
+| 1 Signature (default) | Dark hero with the lotus illustration, numbered service rows, product panels |
+| 2 Editorial | Light and type-led, thin rules, services as a two-column index |
+| 3 Showcase | Product-led, floating menu, rounded dark slabs, tile grids |
+| 4 Advisory | Problem-led hero, services grouped by outcome, process as the centrepiece |
+
+- Open `/designs` to compare them, preview the whole site in any layout and colour theme, and apply your choice.
+- A layout preview lives at its own address, for example `/concept-2/services`. Colour previews apply to your browser tab only. A bar at the bottom switches both or exits.
+- "Apply" works on a development machine only. It writes `content/theme.json` (`design` and `theme`); commit that file to release the change.
+- `/designs` and `/concept-*` are not linked from the site, are excluded from the sitemap and are marked not to be indexed.
+
+### How it is built
+
+| Path | What it holds |
+|---|---|
+| `src/site/routes.tsx` | Every page of the site by path, with its metadata. Used by the normal routes and the preview routes |
+| `src/site/classic/` | Concept 1's hand-built pages |
+| `src/site/pages.tsx` | Page outlines shared by concepts 2 to 4 |
+| `src/site/kit.ts` | The set of building blocks a concept must supply |
+| `src/site/kits/` | One file per concept: its homepage and its version of every block |
+| `src/components/header.tsx`, `footer.tsx` | Header and footer, with a layout per concept |
+| `src/app/themes.css`, `src/lib/themes.ts` | Colour themes |
+
+To add a layout concept: add it to `src/lib/designs.ts`, write a kit in `src/site/kits/`, register it in `src/site/kits/index.ts`, and add header and footer variants. To add a colour theme: add a block to `src/app/themes.css` and an entry to `src/lib/themes.ts`.
+
+Once a layout is chosen for good, the others can be deleted: remove their kit files and entries, and the `src/app/[concept]` preview routes.

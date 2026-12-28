@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site-link";
 import {
   ArrowRight,
   Braces,
@@ -60,8 +60,8 @@ export function Icon({ name, className }: { name: string; className?: string }) 
 type Variant = "primary" | "outline" | "light" | "outlineLight";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-blue text-white hover:bg-navy",
-  outline: "border border-navy/20 text-navy hover:border-navy hover:bg-navy hover:text-white",
+  primary: "btn-primary bg-blue text-white hover:bg-navy",
+  outline: "btn-outline border border-navy/20 text-navy hover:border-navy hover:bg-navy hover:text-white",
   light: "bg-white text-navy hover:bg-cyan hover:text-deep",
   outlineLight: "border border-white/30 text-white hover:border-white hover:bg-white hover:text-navy",
 };
@@ -82,7 +82,7 @@ export function ButtonLink({
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-[0.95rem] font-semibold transition-colors duration-200 ${variants[variant]} ${className}`}
+      className={`btn group inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-[0.95rem] font-semibold transition-colors duration-200 ${variants[variant]} ${className}`}
     >
       {children}
       {arrow && (
@@ -240,11 +240,11 @@ export function CTASection({
       <div aria-hidden="true" className="absolute inset-0 grid-lines" />
       <div
         aria-hidden="true"
-        className="absolute inset-y-0 right-0 w-2/3 bg-[radial-gradient(ellipse_at_80%_50%,rgba(132,41,216,0.45),transparent_60%)]"
+        className="absolute inset-y-0 right-0 w-2/3 bg-[radial-gradient(ellipse_at_80%_50%,color-mix(in_srgb,var(--color-purple)_45%,transparent),transparent_60%)]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-y-0 left-0 w-2/3 bg-[radial-gradient(ellipse_at_10%_100%,rgba(23,105,224,0.4),transparent_60%)]"
+        className="absolute inset-y-0 left-0 w-2/3 bg-[radial-gradient(ellipse_at_10%_100%,color-mix(in_srgb,var(--color-blue)_40%,transparent),transparent_60%)]"
       />
       <div className="container-x relative py-20 sm:py-28">
         <div className="grid items-end gap-10 lg:grid-cols-[1.5fr_1fr]">

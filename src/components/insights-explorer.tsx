@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 
@@ -14,7 +14,21 @@ export type ArticleSummary = {
   readingMinutes: number;
 };
 
-export function InsightsExplorer({ articles, categories }: { articles: ArticleSummary[]; categories: string[] }) {
+const styles = {
+  grid: { list: "mt-6 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3", item: "group relative flex h-full flex-col border-t-2 border-navy pt-6" },
+  rows: { list: "mt-6 border-t-2 border-navy", item: "group relative flex max-w-3xl flex-col border-b border-line py-8" },
+  cards: { list: "mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3", item: "group relative flex h-full flex-col rounded-2xl border border-line bg-white p-7 transition-shadow hover:shadow-[0_24px_50px_-28px_rgba(16,26,58,0.35)]" },
+};
+
+export function InsightsExplorer({
+  articles,
+  categories,
+  style = "grid",
+}: {
+  articles: ArticleSummary[];
+  categories: string[];
+  style?: keyof typeof styles;
+}) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
 
@@ -78,10 +92,10 @@ export function InsightsExplorer({ articles, categories }: { articles: ArticleSu
       </p>
 
       {filtered.length > 0 ? (
-        <ul className="mt-6 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        <ul className={styles[style].list}>
           {filtered.map((a) => (
             <li key={a.slug}>
-              <article className="group relative flex h-full flex-col border-t-2 border-navy pt-6">
+              <article className={styles[style].item}>
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.78rem] font-semibold uppercase tracking-[0.12em]">
                   <span className="text-purple">{a.category}</span>
                   <span className="text-body/60">{a.readingMinutes} min read</span>
