@@ -61,6 +61,34 @@ export const designs = [
     good: "Feels current and product-minded. The diagram explains the company at a glance.",
     cost: "The most stylised of the set, so it may date faster than the calmer concepts.",
   },
+  {
+    id: "9",
+    name: "Atlas",
+    idea: "The menu runs down the left side and stays put, like an application. Content reads as lists, tables and window-style panels in a single left-aligned column.",
+    good: "Very easy to navigate and scales well as services, products and articles are added.",
+    cost: "Feels more like a product or documentation site than a marketing site, with less visual impact above the fold.",
+  },
+  {
+    id: "10",
+    name: "Bold",
+    idea: "Thick outlines, hard offset shadows, flat colour blocks and uppercase headlines. Loud, graphic and a little playful.",
+    good: "Impossible to mistake for another technology company. Strong personality and very clear buttons.",
+    cost: "The least corporate of the set. May feel too informal for enterprise, financial or public-sector buyers.",
+  },
+  {
+    id: "11",
+    name: "Narrative",
+    idea: "The site reads as a story. Each section is a numbered chapter marked on a line that runs down the page, in a narrow, centred reading column.",
+    good: "Guides a visitor through the argument in order and gives long copy room to breathe.",
+    cost: "Slower to scan for a visitor who wants one specific thing, and needs well-written copy to work.",
+  },
+  {
+    id: "12",
+    name: "Aurora",
+    idea: "Dark on every page, not only the hero. Soft glowing colour behind translucent glass panels, with light text throughout.",
+    good: "Striking and modern, and the logo's blues and purples glow against it. Suits an AI and product-led image.",
+    cost: "Long passages of text are harder to read on dark backgrounds, and product colours have less contrast.",
+  },
 ] as const;
 
 export type DesignId = (typeof designs)[number]["id"];
@@ -72,7 +100,7 @@ export const isDesignId = (value: unknown): value is DesignId =>
 
 /** Preview addresses look like /concept-2/services. */
 export const conceptSegment = (id: DesignId) => `concept-${id}`;
-export const conceptPattern = /^\/concept-([1-9])(?=\/|$)/;
+export const conceptPattern = /^\/concept-(\d+)(?=\/|$)/;
 export const designFromSegment = (segment: string): DesignId | null => {
   const id = segment.replace(/^concept-/, "");
   return segment.startsWith("concept-") && isDesignId(id) ? id : null;

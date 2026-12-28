@@ -50,7 +50,7 @@ Because content is plain JSON and Markdown in the repository, a Git-based CMS (f
 
 ## Designs: layouts and colours
 
-The site has eight **layout concepts** and four **colour themes**. They are chosen separately, and any theme works with any layout.
+The site has twelve **layout concepts** and four **colour themes**. They are chosen separately, and any theme works with any layout.
 
 | Concept | Layout |
 |---|---|
@@ -62,6 +62,10 @@ The site has eight **layout concepts** and four **colour themes**. They are chos
 | 6 Blueprint | Drawn from Devfinity: grid paper, framed hero, ruled cells with hatching, monospace labels |
 | 7 Partner | Drawn from EB Pearls: centred hero on cream, dark pill buttons, numbered service cards with their own buttons |
 | 8 System | Drawn from Maitri: colour wash, pill menu, monospace tags, heavy headlines, a diagram of how Lotus fits together |
+| 9 Atlas | Menu down the left side; content as lists, tables and window-style panels |
+| 10 Bold | Thick outlines, hard offset shadows, flat colour blocks, uppercase headlines |
+| 11 Narrative | Numbered chapters marked on a line down the page, in a narrow reading column |
+| 12 Aurora | Dark on every page, with glowing colour behind glass panels |
 
 - Open `/designs` to compare them, preview the whole site in any layout and colour theme, and apply your choice.
 - A layout preview lives at its own address, for example `/concept-2/services`. Colour previews apply to your browser tab only. A bar at the bottom switches both or exits.
@@ -74,7 +78,7 @@ The site has eight **layout concepts** and four **colour themes**. They are chos
 |---|---|
 | `src/site/routes.tsx` | Every page of the site by path, with its metadata. Used by the normal routes and the preview routes |
 | `src/site/classic/` | Concept 1's hand-built pages |
-| `src/site/pages.tsx` | Page outlines shared by concepts 2 to 8 |
+| `src/site/pages.tsx` | Page outlines shared by concepts 2 to 12 |
 | `src/site/kit.ts` | The set of building blocks a concept must supply |
 | `src/site/kits/` | One file per concept: its homepage and its version of every block |
 | `src/components/header.tsx`, `footer.tsx` | Header and footer, with a layout per concept |

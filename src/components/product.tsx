@@ -151,7 +151,7 @@ function ConnectivityVisual() {
 export function ProductVisual({ product }: { product: Product }) {
   const style = { "--accent": product.accent, "--accent-soft": product.accentSoft } as CSSProperties;
   return (
-    <div style={style} className="relative isolate flex w-full justify-center" aria-hidden="true">
+    <div style={style} className="brand-light relative isolate flex w-full justify-center" aria-hidden="true">
       {product.visual === "connectivity" ? <ConnectivityVisual /> : <TravelVisual />}
     </div>
   );

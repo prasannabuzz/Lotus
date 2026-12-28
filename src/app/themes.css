@@ -153,3 +153,90 @@
     radial-gradient(ellipse 60% 70% at 85% 0%, color-mix(in srgb, var(--color-cyan) 22%, transparent), transparent 70%),
     radial-gradient(ellipse 50% 60% at 0% 20%, color-mix(in srgb, var(--color-purple) 9%, transparent), transparent 70%);
 }
+
+/* ---------- Concept 10, Bold: boxed buttons with a hard shadow ---------- */
+[data-design="10"] .btn {
+  border-radius: 0;
+  border: 2px solid var(--color-navy);
+  box-shadow: 4px 4px 0 var(--color-navy);
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+}
+[data-design="10"] .btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-navy);
+}
+[data-design="10"] .on-dark .btn {
+  border-color: #fff;
+  box-shadow: 4px 4px 0 var(--color-cyan);
+}
+
+/* ---------- Concept 11, Narrative: chapters number themselves ---------- */
+[data-design="11"] main {
+  counter-reset: chapter;
+}
+.chapter-label::before {
+  counter-increment: chapter;
+  content: "Chapter " counter(chapter, decimal-leading-zero) " \2014\00a0";
+}
+[data-design="11"] .btn {
+  border-radius: 9999px;
+}
+
+/* ---------- Concept 12, Aurora: dark on every page ----------
+ * The concept re-points the "ink" colours to light values and the light
+ * surfaces to dark ones, so shared parts (forms, lists, cards) follow
+ * without their own dark styles. Areas in a product's own colours opt back
+ * out with .brand-light. */
+[data-design="12"] {
+  --color-navy: #eef2ff;
+  --color-body: #b3bdd8;
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-mist: color-mix(in srgb, var(--color-deep) 82%, white);
+  --aurora-surface: color-mix(in srgb, var(--color-deep) 88%, white);
+  color: var(--color-body);
+  background-color: var(--color-deep);
+  background-image:
+    radial-gradient(ellipse 55% 45% at 85% 0%, color-mix(in srgb, var(--color-purple) 42%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 5% 30%, color-mix(in srgb, var(--color-blue) 36%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 60% 100%, color-mix(in srgb, var(--color-cyan) 20%, transparent), transparent 70%);
+  background-attachment: fixed;
+}
+[data-design="12"] .bg-white {
+  background-color: var(--aurora-surface);
+}
+[data-design="12"] .bg-navy,
+[data-design="12"] .hover\:bg-navy:hover {
+  background-color: var(--color-blue);
+}
+[data-design="12"] .text-blue,
+[data-design="12"] .prose-lotus a {
+  color: color-mix(in srgb, var(--color-blue) 50%, white);
+}
+[data-design="12"] .text-purple {
+  color: color-mix(in srgb, var(--color-purple) 45%, white);
+}
+[data-design="12"] .btn {
+  border-radius: 9999px;
+}
+[data-design="12"] .btn-outline {
+  border-color: rgb(255 255 255 / 0.3);
+  color: #fff;
+}
+[data-design="12"] .btn-outline:hover {
+  border-color: #fff;
+  background: #fff;
+  color: #101a3a;
+}
+[data-design="12"] select option {
+  color: #101a3a;
+}
+[data-design="12"] .brand-light {
+  --color-navy: #101a3a;
+  --color-body: #526078;
+  --color-line: #e1e7f0;
+  --color-mist: #f7f9fc;
+  color: var(--color-body);
+}
+[data-design="12"] .brand-light .bg-white {
+  background-color: #fff;
+}

@@ -61,7 +61,7 @@ export function ThemeBar({ design, theme }: { design: DesignId; theme: ThemeId }
       className="fixed inset-x-0 bottom-0 z-[60] border-t border-black/10 bg-[#FDE68A] text-[#1F2937] shadow-[0_-8px_24px_rgba(0,0,0,0.18)]"
     >
       <div className="container-x flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 py-2 text-[0.82rem] font-semibold">
-        <span className="inline-flex items-center gap-1.5">
+        <span className="inline-flex flex-wrap items-center justify-center gap-1.5">
           Layout
           {designs.map((d) => (
             <Link

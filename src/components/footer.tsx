@@ -322,6 +322,64 @@ export function Footer({ design, ...logo }: LogoProps & { design: DesignId }) {
     );
   }
 
+  // 9 Atlas: plain and ruled, to sit beside the side menu.
+  if (design === "9") {
+    return (
+      <footer className="border-t border-line bg-white">
+        <div className="container-x grid gap-12 py-14 lg:grid-cols-[1.2fr_2.8fr]">
+          <div>
+            <p className="font-display text-lg font-bold leading-snug text-navy">{site.tagline}</p>
+            <div className="mt-6">
+              <Contact dark={false} />
+            </div>
+          </div>
+          <Columns dark={false} />
+        </div>
+        <Legal dark={false} />
+      </footer>
+    );
+  }
+
+  // 10 Bold: a flat colour band above a navy block.
+  if (design === "10") {
+    return (
+      <footer className="border-t-2 border-navy bg-navy text-white">
+        <div className="border-b-2 border-navy bg-cyan">
+          <p className="container-x py-7 font-display text-[1.6rem] font-extrabold uppercase leading-tight text-navy sm:text-[2.4rem]">{site.tagline}</p>
+        </div>
+        <div className="container-x grid gap-12 py-16 lg:grid-cols-[1.2fr_2.8fr]">
+          <div>
+            <HomeLogo {...logo} dark />
+            <div className="mt-7">
+              <Contact dark />
+            </div>
+          </div>
+          <Columns dark />
+        </div>
+        <Legal dark />
+      </footer>
+    );
+  }
+
+  // 11 Narrative: centred, like the last page of a book.
+  if (design === "11") {
+    return (
+      <footer className="border-t border-line bg-mist">
+        <div className="container-x py-16">
+          <div className="flex flex-col items-center text-center">
+            <HomeLogo {...logo} dark={false} />
+            <p className="mt-6 max-w-md font-display text-xl font-semibold leading-snug text-navy">{site.tagline}</p>
+          </div>
+          <div className="mx-auto mt-14 grid max-w-5xl gap-12 border-t border-line pt-12 lg:grid-cols-[1fr_3fr]">
+            <Contact dark={false} />
+            <Columns dark={false} />
+          </div>
+        </div>
+        <Legal dark={false} />
+      </footer>
+    );
+  }
+
   // 1 Signature
   return (
     <footer className="bg-deep text-white">

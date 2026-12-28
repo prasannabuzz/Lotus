@@ -1,8 +1,12 @@
 import type { DesignId } from "@/lib/designs";
 import type { Kit } from "../kit";
 import { advisory } from "./advisory";
+import { atlas } from "./atlas";
+import { aurora } from "./aurora";
 import { blueprint } from "./blueprint";
+import { bold } from "./bold";
 import { editorial } from "./editorial";
+import { narrative } from "./narrative";
 import { partner } from "./partner";
 import { showcase } from "./showcase";
 import { strategy } from "./strategy";
@@ -17,4 +21,8 @@ export const kits: Partial<Record<DesignId, Kit>> = {
   "6": blueprint,
   "7": partner,
   "8": system,
+  "9": atlas,
+  "10": bold,
+  "11": narrative,
+  "12": aurora,
 };

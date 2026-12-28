@@ -356,7 +356,7 @@ export function ProductPage({ k, slug }: P & { slug: string }) {
   return (
     <>
       {/* The product's own colours take over here; the Lotus frame stays around it. */}
-      <section style={{ background: product.accentSoft, paddingTop: "var(--header-offset)" }}>
+      <section className="brand-light" style={{ background: product.accentSoft, paddingTop: "var(--header-offset)" }}>
         <div className="container-x grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2">
           <div>
             <Link href="/products" className="inline-flex items-center gap-2 text-sm font-semibold text-navy/70 hover:text-navy">

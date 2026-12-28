@@ -18,6 +18,10 @@ type NavItem = { label: string; href: string };
  *  6 Blueprint: ruled translucent bar, square button
  *  7 Partner:   white bar with a dark pill button
  *  8 System:    translucent bar with the menu in a centred pill
+ *  9 Atlas:     a fixed column down the left side on wide screens
+ * 10 Bold:      thick bottom rule, boxed button with a hard shadow
+ * 11 Narrative: small-caps menu centred between logo and button
+ * 12 Aurora:    dark glass bar
  */
 export function Header({
   design,
@@ -56,7 +60,8 @@ export function Header({
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const solid = scrolled || open;
   // Whether the bar currently sits on a dark surface.
-  const dark = design === "3" || (design === "1" && !solid);
+  const dark = design === "3" || design === "12" || (design === "1" && !solid);
+  const side = design === "9";
 
   const outer = {
     "1": `fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ${
@@ -69,6 +74,10 @@ export function Header({
     "6": "sticky top-0 z-50 border-b border-navy/15 bg-white/90 backdrop-blur",
     "7": `sticky top-0 z-50 bg-white ${scrolled ? "shadow-[0_1px_24px_rgba(16,26,58,0.08)]" : ""}`,
     "8": "sticky top-0 z-50 bg-white/75 backdrop-blur-md",
+    "9": "sticky top-0 z-50 border-b border-line bg-white xl:fixed xl:inset-y-0 xl:left-0 xl:w-64 xl:border-b-0 xl:border-r",
+    "10": "sticky top-0 z-50 border-b-2 border-navy bg-white",
+    "11": "sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur",
+    "12": "sticky top-0 z-50 border-b border-white/10 bg-deep/70 backdrop-blur-xl",
   }[design];
 
   const bar =
@@ -76,7 +85,11 @@ export function Header({
       ? "mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 rounded-full border border-white/10 bg-deep/85 pl-5 pr-2.5 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-md"
       : design === "5"
         ? "mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 rounded-2xl border border-line bg-white pl-5 pr-2.5 shadow-[0_12px_40px_-16px_rgba(16,26,58,0.35)]"
-        : "container-x flex h-[4.5rem] items-center justify-between gap-6";
+        : side
+          ? "container-x flex h-[4.5rem] items-center justify-between gap-6 xl:h-full xl:flex-col xl:items-stretch xl:justify-start xl:gap-0 xl:px-6 xl:pb-16 xl:pt-8"
+          : design === "11"
+            ? "container-x flex h-[4.5rem] items-center justify-between gap-6 xl:grid xl:grid-cols-[auto_1fr_auto]"
+            : "container-x flex h-[4.5rem] items-center justify-between gap-6";
 
   const link = (active: boolean) =>
     dark ? (active ? "text-white" : "text-white/70 hover:text-white") : active ? "text-blue" : "text-navy/80 hover:text-navy";
@@ -90,6 +103,10 @@ export function Header({
     "6": "!rounded-none bg-blue text-white hover:bg-navy",
     "7": "!rounded-full bg-navy text-white hover:bg-blue",
     "8": "!rounded-full bg-blue text-white hover:bg-navy",
+    "9": "bg-blue text-white hover:bg-navy xl:flex xl:w-full xl:justify-center xl:gap-1.5 xl:px-2 xl:text-[0.8rem]",
+    "10": "!rounded-none border-2 border-navy bg-cyan text-navy shadow-[3px_3px_0_var(--color-navy)] hover:bg-white",
+    "11": "!rounded-full border border-navy text-navy hover:bg-navy hover:text-white",
+    "12": "!rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20",
   }[design];
 
   const menuItem = (active: boolean) =>
@@ -122,9 +139,11 @@ export function Header({
 
         <nav
           aria-label="Primary"
-          className={`hidden xl:block ${design === "8" ? "rounded-full border border-line bg-white px-2 py-1 shadow-[0_1px_2px_rgba(16,26,58,0.06)]" : ""}`}
+          className={`hidden xl:block ${
+            design === "8" ? "rounded-full border border-line bg-white px-2 py-1 shadow-[0_1px_2px_rgba(16,26,58,0.06)]" : side ? "xl:mt-10 xl:flex-1" : design === "11" ? "xl:justify-self-center" : ""
+          }`}
         >
-          <ul className="flex items-center gap-1">
+          <ul className={side ? "flex flex-col gap-0.5" : "flex items-center gap-1"}>
             {nav.map((item) => {
               const active = isActive(item.href);
               return (
@@ -132,15 +151,23 @@ export function Header({
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative whitespace-nowrap rounded-md px-2.5 py-2 text-[0.9rem] font-medium transition-colors 2xl:px-3 ${link(active)}`}
+                    className={`relative whitespace-nowrap rounded-md font-medium transition-colors ${
+                      side
+                        ? `block px-3 py-2.5 text-[0.95rem] ${active ? "bg-mist" : "hover:bg-mist"}`
+                        : design === "11"
+                          ? "px-2 py-2 text-[0.74rem] uppercase tracking-[0.08em] 2xl:px-3"
+                          : "px-2.5 py-2 text-[0.9rem] 2xl:px-3"
+                    } ${link(active)}`}
                   >
                     {item.label}
                     {active && (
                       <span
                         aria-hidden="true"
-                        className={`absolute inset-x-2.5 ${
-                          design === "4" ? "-bottom-[1.1rem] h-[3px] bg-blue" : "-bottom-0.5 h-0.5 bg-brand-gradient"
-                        }`}
+                        className={
+                          side
+                            ? "absolute inset-y-2 left-0 w-0.5 bg-blue"
+                            : `absolute inset-x-2.5 ${design === "4" ? "-bottom-[1.1rem] h-[3px] bg-blue" : "-bottom-0.5 h-0.5 bg-brand-gradient"}`
+                        }
                       />
                     )}
                   </Link>
@@ -150,7 +177,7 @@ export function Header({
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className={`flex items-center gap-2 ${design === "11" ? "xl:justify-self-end" : ""}`}>
           <Link
             href="/contact"
             className={`btn group hidden items-center gap-2 whitespace-nowrap rounded-md px-5 py-2.5 text-[0.9rem] font-semibold transition-colors sm:inline-flex ${cta}`}
