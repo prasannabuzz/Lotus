@@ -1,0 +1,154 @@
+[
+  {
+    "slug": "custom-software-development",
+    "title": "Custom Software Development",
+    "footerLabel": "Software Development",
+    "icon": "Braces",
+    "summary": "Enterprise systems, SaaS platforms and applications built around the way your organization works.",
+    "benefit": "Replace workarounds and disconnected tools with software that fits your operations.",
+    "overview": "Off-the-shelf software rarely matches how a business really operates. We design and build software around your processes, your users and your growth plans, then stay involved to keep it healthy. Every engagement starts with the business problem and ends with a system your team can run with confidence.",
+    "items": [
+      "Enterprise software development",
+      "Web application development",
+      "Mobile application development",
+      "SaaS platform development",
+      "Custom business management systems",
+      "API development and integration",
+      "Legacy system modernization"
+    ],
+    "challenges": [
+      "Core processes run on spreadsheets, email and manual hand-offs.",
+      "Existing systems do not talk to each other, so data is re-entered and reconciled by hand.",
+      "A legacy application is costly to maintain and risky to change.",
+      "A new product idea needs a reliable engineering team to bring it to market."
+    ],
+    "technologies": ["TypeScript and JavaScript", "React and Next.js", "Node.js", "Python", "Flutter and React Native", "PostgreSQL and MySQL", "REST and GraphQL APIs"],
+    "related": ["web-design-development", "cloud-devops"]
+  },
+  {
+    "slug": "ai-automation",
+    "title": "Artificial Intelligence & Automation",
+    "footerLabel": "AI & Automation",
+    "icon": "BrainCircuit",
+    "summary": "AI applications, agents and automated workflows applied to specific, measurable business problems.",
+    "benefit": "Reduce repetitive work and response times, and let your team focus on decisions that need people.",
+    "overview": "AI creates value when it is connected to real work: answering customers, processing documents, routing requests, summarizing information and supporting decisions. We help you identify where AI is worth applying, build the solution, integrate it with your systems and put the right human checks around it.",
+    "items": [
+      "AI-powered applications",
+      "Generative AI solutions",
+      "AI chatbots and virtual assistants",
+      "Business process automation",
+      "AI agent development",
+      "Intelligent workflow automation",
+      "AI integration and consulting"
+    ],
+    "challenges": [
+      "Teams spend hours on repetitive, rules-based tasks.",
+      "Customers wait too long for answers to common questions.",
+      "Valuable information is locked in documents, emails and chat histories.",
+      "Leadership wants to adopt AI but is unsure where it will pay off."
+    ],
+    "technologies": ["Large language models", "Retrieval-augmented generation", "AI agent frameworks", "Python", "Vector databases", "Workflow automation platforms", "API integrations"],
+    "related": ["technology-consulting", "custom-software-development"]
+  },
+  {
+    "slug": "web-design-development",
+    "title": "Web Design & Development",
+    "footerLabel": "Web & Mobile Development",
+    "icon": "MonitorSmartphone",
+    "summary": "Corporate websites, e-commerce platforms and web applications designed for clarity and built for speed.",
+    "benefit": "Give customers a fast, credible digital front door that turns visits into inquiries and sales.",
+    "overview": "Your website is often the first serious conversation a customer has with your business. We combine UI/UX design with solid engineering to create websites and web applications that load quickly, read clearly, rank well and are easy for your team to update.",
+    "items": [
+      "Corporate websites",
+      "E-commerce platforms",
+      "Custom web applications",
+      "UI/UX design",
+      "Website modernization",
+      "CMS development"
+    ],
+    "challenges": [
+      "The current website no longer reflects the business or its ambitions.",
+      "Pages are slow, hard to use on mobile or difficult to update.",
+      "Online sales are limited by the storefront or checkout experience.",
+      "Design and development are handled separately, and the result feels inconsistent."
+    ],
+    "technologies": ["Figma", "React and Next.js", "Tailwind CSS", "Headless CMS platforms", "WordPress", "E-commerce platforms", "Web performance tooling"],
+    "related": ["digital-marketing", "custom-software-development"]
+  },
+  {
+    "slug": "digital-marketing",
+    "title": "Digital Marketing",
+    "footerLabel": "Digital Marketing",
+    "icon": "Megaphone",
+    "summary": "Search, social, content and paid campaigns planned around business goals, not vanity metrics.",
+    "benefit": "Reach the right audience and understand which activity actually drives growth.",
+    "overview": "Good marketing connects the right message with the right audience at the right moment, and then measures what happened. We plan and run digital marketing with a clear line from activity to outcome, working alongside our design and engineering teams so that campaigns land on experiences built to convert.",
+    "items": [
+      "Search engine optimization (SEO)",
+      "Social media marketing",
+      "Performance marketing",
+      "Content strategy",
+      "Digital brand development",
+      "Online advertising"
+    ],
+    "challenges": [
+      "The business is hard to find in search results.",
+      "Advertising spend is rising without a clear view of return.",
+      "Social channels are active but do not lead to inquiries.",
+      "The brand looks and sounds different on every channel."
+    ],
+    "technologies": ["Search and analytics platforms", "Paid search and social advertising", "Content management systems", "Marketing automation", "Conversion tracking", "Reporting dashboards"],
+    "related": ["web-design-development", "technology-consulting"]
+  },
+  {
+    "slug": "technology-consulting",
+    "title": "Technology Consulting",
+    "footerLabel": "Technology Consulting",
+    "icon": "Compass",
+    "summary": "Independent, practical advice on strategy, architecture and product planning before you invest.",
+    "benefit": "Make technology decisions with a clear view of cost, risk and expected return.",
+    "overview": "The most expensive technology mistakes are made before development begins. Our consultants work with your leadership and technical teams to clarify goals, assess what you have, test what is feasible and define a roadmap you can act on, whether or not Lotus builds the solution.",
+    "items": [
+      "Digital transformation consulting",
+      "Software architecture consulting",
+      "Technology strategy",
+      "Product discovery and planning",
+      "Technical feasibility assessments",
+      "System integration consulting"
+    ],
+    "challenges": [
+      "There are many technology options and no agreed direction.",
+      "A major investment needs validation before budget is committed.",
+      "Systems have grown over time and no longer fit together.",
+      "A product idea needs to be shaped into a buildable plan."
+    ],
+    "technologies": ["Discovery workshops", "Architecture reviews", "Process mapping", "Technology roadmaps", "Prototyping", "Build-versus-buy analysis"],
+    "related": ["ai-automation", "custom-software-development"]
+  },
+  {
+    "slug": "cloud-devops",
+    "title": "Cloud & DevOps Solutions",
+    "footerLabel": "Cloud & DevOps",
+    "icon": "CloudCog",
+    "summary": "Cloud infrastructure, automated delivery pipelines and monitoring that keep applications reliable.",
+    "benefit": "Release more often, with fewer incidents and infrastructure costs you can explain.",
+    "overview": "Reliable software depends on reliable foundations. We design cloud environments, move workloads safely, automate build and release pipelines, and set up monitoring so that problems are found early. The result is a platform your team can deploy to confidently and operate predictably.",
+    "items": [
+      "Cloud infrastructure",
+      "Cloud migration",
+      "CI/CD implementation",
+      "Deployment automation",
+      "Infrastructure optimization",
+      "Application monitoring and maintenance"
+    ],
+    "challenges": [
+      "Releases are manual, slow and stressful.",
+      "On-premise or ageing hosting limits performance and growth.",
+      "Cloud bills are growing faster than usage.",
+      "Outages are discovered by customers before the team."
+    ],
+    "technologies": ["AWS, Google Cloud and Azure", "Docker and Kubernetes", "CI/CD pipelines", "Infrastructure as code", "Monitoring and alerting", "Linux and networking"],
+    "related": ["custom-software-development", "technology-consulting"]
+  }
+]

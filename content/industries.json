@@ -1,0 +1,139 @@
+[
+  {
+    "slug": "travel-tourism",
+    "title": "Travel & Tourism",
+    "icon": "Plane",
+    "summary": "Booking, distribution and traveler experience platforms for a sector that runs on real-time information.",
+    "challenges": [
+      "Inventory and pricing spread across many suppliers and channels.",
+      "Travelers expect to plan, book and change trips from a phone.",
+      "Manual reservation and reconciliation work for agencies and operators."
+    ],
+    "opportunities": [
+      "Unified booking engines for flights, buses, stays and experiences.",
+      "Agency and operator management systems.",
+      "Supplier and channel integrations through APIs.",
+      "AI assistants for trip planning and traveler support."
+    ],
+    "note": "Travel technology is also where Lotus builds its own products, YatraHyve and Simrayu."
+  },
+  {
+    "slug": "healthcare",
+    "title": "Healthcare",
+    "icon": "HeartPulse",
+    "summary": "Digital tools that reduce administrative load and make care easier to access.",
+    "challenges": [
+      "Paper-based records and appointment processes.",
+      "Disconnected clinical, billing and laboratory systems.",
+      "Strict expectations around privacy and data security."
+    ],
+    "opportunities": [
+      "Patient appointment and engagement applications.",
+      "Clinic and hospital management systems.",
+      "Secure integrations between healthcare systems.",
+      "Automation of scheduling, reminders and documentation."
+    ]
+  },
+  {
+    "slug": "education",
+    "title": "Education",
+    "icon": "GraduationCap",
+    "summary": "Learning platforms and institutional systems for schools, colleges and training providers.",
+    "challenges": [
+      "Learning, administration and communication in separate tools.",
+      "Growing demand for online and blended learning.",
+      "Limited visibility of student progress and engagement."
+    ],
+    "opportunities": [
+      "Learning management and online course platforms.",
+      "Student information and admission systems.",
+      "Parent, student and teacher mobile applications.",
+      "AI-assisted tutoring, assessment and content support."
+    ]
+  },
+  {
+    "slug": "retail-ecommerce",
+    "title": "Retail & E-commerce",
+    "icon": "ShoppingBag",
+    "summary": "Online stores and retail systems that connect inventory, orders and customers.",
+    "challenges": [
+      "Stock, orders and customer data held in different places.",
+      "Checkout and delivery experiences that lose customers.",
+      "Rising cost of acquiring and retaining shoppers."
+    ],
+    "opportunities": [
+      "E-commerce storefronts and marketplaces.",
+      "Inventory, order and point-of-sale integration.",
+      "Personalized recommendations and customer support assistants.",
+      "Search, social and performance marketing."
+    ]
+  },
+  {
+    "slug": "financial-services",
+    "title": "Financial Services",
+    "icon": "Landmark",
+    "summary": "Secure digital channels and process automation for financial institutions and fintech businesses.",
+    "challenges": [
+      "Customer expectations set by digital-first providers.",
+      "Document-heavy onboarding and approval processes.",
+      "High standards for security, auditability and compliance."
+    ],
+    "opportunities": [
+      "Customer portals and mobile applications.",
+      "Onboarding and workflow automation.",
+      "Payment and third-party system integrations.",
+      "Reporting, analytics and decision-support tools."
+    ]
+  },
+  {
+    "slug": "logistics-transportation",
+    "title": "Logistics & Transportation",
+    "icon": "Truck",
+    "summary": "Visibility and coordination tools for moving goods and people efficiently.",
+    "challenges": [
+      "Limited real-time visibility of vehicles, shipments and drivers.",
+      "Dispatch and routing managed by phone and spreadsheet.",
+      "Customers asking for status updates the business cannot easily give."
+    ],
+    "opportunities": [
+      "Fleet, dispatch and delivery management systems.",
+      "Driver and customer mobile applications.",
+      "Tracking, notifications and proof of delivery.",
+      "Route planning and operational analytics."
+    ]
+  },
+  {
+    "slug": "professional-services",
+    "title": "Professional Services",
+    "icon": "Briefcase",
+    "summary": "Systems that help firms manage clients, projects and knowledge with less administration.",
+    "challenges": [
+      "Client information scattered across inboxes and documents.",
+      "Time, billing and project tracking done manually.",
+      "Expertise that is hard to capture and reuse."
+    ],
+    "opportunities": [
+      "Client portals and case or project management systems.",
+      "Document automation and knowledge search.",
+      "AI assistants for research, drafting and summarization.",
+      "Websites and content that demonstrate expertise."
+    ]
+  },
+  {
+    "slug": "startups",
+    "title": "Startups & Emerging Businesses",
+    "icon": "Rocket",
+    "summary": "Product thinking and engineering for founders turning an idea into a working business.",
+    "challenges": [
+      "Limited time and budget to prove an idea.",
+      "No in-house technical team, or one that is stretched.",
+      "Early decisions that can become expensive to reverse."
+    ],
+    "opportunities": [
+      "Product discovery and MVP definition.",
+      "Rapid design and development of a first release.",
+      "Architecture that can grow with the business.",
+      "Launch, marketing and ongoing product iteration."
+    ]
+  }
+]

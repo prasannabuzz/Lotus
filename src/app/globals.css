@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-navy: #101a3a;
+  --color-deep: #0b1430;
+  --color-blue: #1769e0;
+  --color-cyan: #12bfe0;
+  --color-purple: #8429d8;
+  --color-mist: #f7f9fc;
+  --color-body: #526078;
+  --color-line: #e1e7f0;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-pixel: pixel 5s ease-in-out infinite;
+  --animate-orbit: orbit 40s linear infinite;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes drift {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pixel {
+    0%, 100% { opacity: 0.25; transform: translate(0, 0); }
+    50% { opacity: 1; transform: translate(4px, -6px); }
+  }
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
   }
 }
 
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-logo: var(--font-orbitron), var(--font-jakarta), sans-serif;
+  --font-logo-sub: var(--font-montserrat), var(--font-inter), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--color-body);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-navy);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-blue) 22%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(95deg, var(--color-cyan), var(--color-blue) 45%, var(--color-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(95deg, var(--color-blue), var(--color-purple));
+}
+
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Article body */
+.prose-lotus {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.prose-lotus > * + * { margin-top: 1.25em; }
+.prose-lotus h2 { font-size: 1.5rem; line-height: 1.3; font-weight: 700; margin-top: 2.2em; }
+.prose-lotus h3 { font-size: 1.2rem; font-weight: 700; margin-top: 1.8em; }
+.prose-lotus strong { color: var(--color-navy); font-weight: 600; }
+.prose-lotus a { color: var(--color-blue); text-decoration: underline; text-underline-offset: 3px; }
+.prose-lotus ul { list-style: none; padding: 0; }
+.prose-lotus ul li { position: relative; padding-left: 1.5rem; margin-top: 0.6em; }
+.prose-lotus ul li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-purple));
+}
+.prose-lotus ol { padding-left: 1.25rem; list-style: decimal; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

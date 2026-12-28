@@ -1,0 +1,125 @@
+{
+  "name": "Lotus Digital Technology",
+  "legalName": "Lotus Digital Technology Pvt. Ltd.",
+  "tagline": "Engineering Digital Experiences. Enabling Business Growth.",
+  "description": "Lotus Digital Technology is a Nepal-based technology company delivering software engineering, AI and automation, digital marketing and technology consulting, and building its own digital products including YatraHyve and Simrayu.",
+  "country": "Nepal",
+  "contact": {
+    "email": null,
+    "phone": null,
+    "whatsapp": null,
+    "address": null
+  },
+  "social": [],
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "About Us", "href": "/about" },
+    { "label": "Services", "href": "/services" },
+    { "label": "Products", "href": "/products" },
+    { "label": "Industries", "href": "/industries" },
+    { "label": "Our Work", "href": "/work" },
+    { "label": "Insights", "href": "/insights" },
+    { "label": "Contact Us", "href": "/contact" }
+  ],
+  "pillars": [
+    {
+      "title": "Technology Services",
+      "text": "Software, AI, cloud and digital marketing delivered for businesses that need dependable execution."
+    },
+    {
+      "title": "Digital Products",
+      "text": "Platforms we conceive, build and operate ourselves, including YatraHyve and Simrayu."
+    },
+    {
+      "title": "Technology Partnership",
+      "text": "Long-term collaboration to modernize systems, adopt AI and launch new digital products."
+    }
+  ],
+  "capabilities": [
+    {
+      "title": "Software Engineering",
+      "icon": "Braces",
+      "text": "Web, mobile and enterprise platforms designed around how your business actually runs, and built to be maintained for years.",
+      "points": ["Web and mobile applications", "SaaS and enterprise platforms", "APIs, integrations and modernization"]
+    },
+    {
+      "title": "Artificial Intelligence & Automation",
+      "icon": "BrainCircuit",
+      "text": "AI applied where it removes real work: assistants, agents and automated workflows connected to the systems you already use.",
+      "points": ["Generative AI applications", "AI agents and assistants", "Workflow and process automation"]
+    },
+    {
+      "title": "Digital Experience & Marketing",
+      "icon": "Megaphone",
+      "text": "Websites, interfaces and campaigns that make it easy for customers to find you, understand you and act.",
+      "points": ["UI/UX and web experiences", "SEO and content strategy", "Performance and social marketing"]
+    },
+    {
+      "title": "Technology Consulting & Transformation",
+      "icon": "Compass",
+      "text": "Clear direction before commitment: what to build, what to buy, what to retire and in which order.",
+      "points": ["Digital transformation roadmaps", "Architecture and feasibility reviews", "Product discovery and planning"]
+    }
+  ],
+  "differentiators": [
+    {
+      "title": "Business-first approach",
+      "icon": "Target",
+      "text": "We understand the business problem before recommending any technology."
+    },
+    {
+      "title": "End-to-end capabilities",
+      "icon": "Layers",
+      "text": "Strategy, design, development, deployment and ongoing support from one team."
+    },
+    {
+      "title": "Practical AI adoption",
+      "icon": "Sparkles",
+      "text": "We focus on AI solutions that solve real operational challenges, not demonstrations."
+    },
+    {
+      "title": "Scalable engineering",
+      "icon": "TrendingUp",
+      "text": "Solutions are built with maintainability, performance and future growth in mind."
+    },
+    {
+      "title": "Collaborative delivery",
+      "icon": "Users",
+      "text": "We work closely with your team throughout the development lifecycle."
+    },
+    {
+      "title": "Continuous innovation",
+      "icon": "Lightbulb",
+      "text": "We build and operate our own digital products while helping other businesses modernize."
+    }
+  ],
+  "process": [
+    { "step": "Discover", "text": "Understand business needs, objectives and challenges." },
+    { "step": "Strategize", "text": "Define the right technology approach and roadmap." },
+    { "step": "Design", "text": "Create intuitive and effective user experiences." },
+    { "step": "Develop", "text": "Build secure, scalable and maintainable solutions." },
+    { "step": "Deploy", "text": "Launch and integrate the solution." },
+    { "step": "Evolve", "text": "Maintain, improve and scale the solution over time." }
+  ],
+  "engagement": [
+    {
+      "title": "Project delivery",
+      "text": "A defined scope, timeline and outcome. Suited to products and systems with clear requirements."
+    },
+    {
+      "title": "Dedicated team",
+      "text": "A Lotus team working as an extension of yours, for ongoing product development."
+    },
+    {
+      "title": "Consulting engagement",
+      "text": "Focused advisory work: discovery, architecture review, feasibility or a technology roadmap."
+    }
+  ],
+  "values": [
+    { "title": "Clarity", "text": "We say what we will do, explain why, and keep the people we work with informed." },
+    { "title": "Ownership", "text": "We treat client systems with the same care as the products we run ourselves." },
+    { "title": "Craft", "text": "We care about the details that make software reliable, readable and pleasant to use." },
+    { "title": "Curiosity", "text": "We keep learning, test new technology honestly and adopt it where it earns its place." },
+    { "title": "Partnership", "text": "We measure our work by whether it moves your business forward." }
+  ]
+}

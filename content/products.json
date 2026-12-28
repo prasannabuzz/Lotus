@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "yatrahyve",
+    "name": "YatraHyve",
+    "category": "Travel Technology Platform",
+    "logo": null,
+    "accent": "#E8590C",
+    "accentSoft": "#FFF4EC",
+    "visual": "travel",
+    "url": null,
+    "description": "YatraHyve is an integrated travel technology platform designed to connect travelers, travel businesses and service providers through a unified digital ecosystem.",
+    "summary": "One platform for planning, booking and managing travel, and for the businesses that serve travelers.",
+    "capabilities": [
+      "Flight booking",
+      "Bus ticketing",
+      "Hotels and accommodation",
+      "Travel experiences and tours",
+      "Vehicle rentals",
+      "Ride-sharing",
+      "Travel-related services",
+      "Travel business management and distribution"
+    ],
+    "audiences": [
+      { "title": "Travelers", "text": "Search, compare and book the parts of a journey in one place." },
+      { "title": "Travel businesses", "text": "Manage inventory, bookings and distribution through a shared platform." },
+      { "title": "Service providers", "text": "Reach travelers through a connected travel ecosystem." }
+    ]
+  },
+  {
+    "slug": "simrayu",
+    "name": "Simrayu",
+    "category": "eSIM & Global Connectivity",
+    "logo": null,
+    "accent": "#0B8F6F",
+    "accentSoft": "#ECFAF5",
+    "visual": "connectivity",
+    "url": null,
+    "description": "Simrayu is a digital connectivity platform designed to simplify access to international eSIM services, helping travelers stay connected across destinations.",
+    "summary": "A simpler way to find, buy and activate an eSIM for wherever you are travelling next.",
+    "capabilities": [
+      "International eSIM discovery",
+      "Destination-based data packages",
+      "Digital eSIM purchasing",
+      "eSIM delivery and activation guidance",
+      "Connectivity management"
+    ],
+    "audiences": [
+      { "title": "International travelers", "text": "Choose a data package by destination before departure." },
+      { "title": "Frequent flyers", "text": "Keep connectivity organised across multiple trips and countries." },
+      { "title": "Travel partners", "text": "Offer connectivity alongside existing travel services." }
+    ]
+  }
+]
