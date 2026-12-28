@@ -14,6 +14,10 @@ type NavItem = { label: string; href: string };
  *  2 Editorial: plain white bar with a rule beneath
  *  3 Showcase:  dark floating pill
  *  4 Advisory:  navy utility strip above a white bar
+ *  5 Strategy:  white floating bar with rounded corners
+ *  6 Blueprint: ruled translucent bar, square button
+ *  7 Partner:   white bar with a dark pill button
+ *  8 System:    translucent bar with the menu in a centred pill
  */
 export function Header({
   design,
@@ -61,12 +65,18 @@ export function Header({
     "2": "sticky top-0 z-50 border-b border-line bg-white",
     "3": "fixed inset-x-0 top-3 z-50 px-3",
     "4": `sticky top-0 z-50 bg-white ${scrolled ? "shadow-[0_1px_24px_rgba(16,26,58,0.1)]" : "border-b border-line"}`,
+    "5": "fixed inset-x-0 top-3 z-50 px-3",
+    "6": "sticky top-0 z-50 border-b border-navy/15 bg-white/90 backdrop-blur",
+    "7": `sticky top-0 z-50 bg-white ${scrolled ? "shadow-[0_1px_24px_rgba(16,26,58,0.08)]" : ""}`,
+    "8": "sticky top-0 z-50 bg-white/75 backdrop-blur-md",
   }[design];
 
   const bar =
     design === "3"
       ? "mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 rounded-full border border-white/10 bg-deep/85 pl-5 pr-2.5 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-md"
-      : "container-x flex h-[4.5rem] items-center justify-between gap-6";
+      : design === "5"
+        ? "mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 rounded-2xl border border-line bg-white pl-5 pr-2.5 shadow-[0_12px_40px_-16px_rgba(16,26,58,0.35)]"
+        : "container-x flex h-[4.5rem] items-center justify-between gap-6";
 
   const link = (active: boolean) =>
     dark ? (active ? "text-white" : "text-white/70 hover:text-white") : active ? "text-blue" : "text-navy/80 hover:text-navy";
@@ -76,6 +86,10 @@ export function Header({
     "2": "border border-navy text-navy hover:bg-navy hover:text-white",
     "3": "!rounded-full bg-brand-gradient text-white hover:opacity-90",
     "4": "bg-blue text-white hover:bg-navy",
+    "5": "!rounded-full bg-navy text-white hover:bg-blue",
+    "6": "!rounded-none bg-blue text-white hover:bg-navy",
+    "7": "!rounded-full bg-navy text-white hover:bg-blue",
+    "8": "!rounded-full bg-blue text-white hover:bg-navy",
   }[design];
 
   const menuItem = (active: boolean) =>
@@ -106,7 +120,10 @@ export function Header({
           <Logo src={logoSrc} lightSrc={logoLightSrc} onDark={dark} />
         </Link>
 
-        <nav aria-label="Primary" className="hidden xl:block">
+        <nav
+          aria-label="Primary"
+          className={`hidden xl:block ${design === "8" ? "rounded-full border border-line bg-white px-2 py-1 shadow-[0_1px_2px_rgba(16,26,58,0.06)]" : ""}`}
+        >
           <ul className="flex items-center gap-1">
             {nav.map((item) => {
               const active = isActive(item.href);
@@ -162,7 +179,9 @@ export function Header({
           className={
             design === "3"
               ? "mx-auto mt-2 max-h-[calc(100dvh-6rem)] max-w-7xl overflow-y-auto rounded-3xl border border-white/10 bg-deep xl:hidden"
-              : "h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-white xl:hidden"
+              : design === "5"
+                ? "mx-auto mt-2 max-h-[calc(100dvh-6rem)] max-w-7xl overflow-y-auto rounded-2xl border border-line bg-white xl:hidden"
+                : "h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-white xl:hidden"
           }
         >
           <nav aria-label="Mobile" className={design === "3" ? "p-6" : "container-x py-6"}>

@@ -102,3 +102,18 @@ export function Crumbs({ items, dark = false, center = false }: { items: Crumb[]
 
 /** Headline size steps down for long titles such as article headlines. */
 export const isLong = (title: unknown) => typeof title === "string" && title.length > 38;
+
+/**
+ * Two-tone headline: for a title of two sentences ("Six Service Lines. One
+ * Accountable Team."), the second sentence takes the accent class.
+ */
+export function twoTone(title: unknown, accent: string) {
+  if (typeof title !== "string") return title as React.ReactNode;
+  const cut = title.indexOf(". ");
+  if (cut < 0) return title;
+  return (
+    <>
+      {title.slice(0, cut + 1)} <span className={accent}>{title.slice(cut + 2)}</span>
+    </>
+  );
+}

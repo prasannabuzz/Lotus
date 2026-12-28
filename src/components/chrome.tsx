@@ -5,7 +5,7 @@ import { Footer } from "./footer";
 import { Header } from "./header";
 
 /** Space a page must leave at the top for a header that floats over it. */
-const headerOffset: Record<DesignId, string> = { "1": "4.5rem", "2": "0rem", "3": "5.5rem", "4": "0rem" };
+const headerOffset: Record<DesignId, string> = { "1": "4.5rem", "2": "0rem", "3": "5.5rem", "4": "0rem", "5": "5.5rem", "6": "0rem", "7": "0rem", "8": "0rem" };
 
 /** Header, main area and footer for a layout concept. */
 export function Chrome({ design, children }: { design: DesignId; children: ReactNode }) {

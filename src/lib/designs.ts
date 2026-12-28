@@ -33,6 +33,34 @@ export const designs = [
     good: "Speaks to buyers in their own terms and guides them to the right service. Suits consulting-led sales.",
     cost: "More structured and text-heavy, with a less distinctive visual identity.",
   },
+  {
+    id: "5",
+    name: "Strategy",
+    idea: "Consulting-led, drawn from Aerion. A floating white menu over a dark hero, two-tone headings, pill buttons, split panels and the delivery process as a connected timeline.",
+    good: "Business-first and reassuring. Leads with the challenges buyers recognise before it talks about technology.",
+    cost: "The reference relies on photography of people at work; without real photos the hero uses the lotus illustration instead.",
+  },
+  {
+    id: "6",
+    name: "Blueprint",
+    idea: "Technical and exact, drawn from Devfinity. Grid-paper backgrounds, a framed hero, content in ruled cells with hatched fillers, monospace labels and one accent colour.",
+    good: "Looks engineered. Very structured, quick to scan and distinctive among agency sites.",
+    cost: "Cooler and more austere. Less warmth for marketing-led buyers.",
+  },
+  {
+    id: "7",
+    name: "Partner",
+    idea: "Warm and confident, drawn from EB Pearls. A centred hero on cream, dark pill buttons, a row of capabilities and numbered service cards that each end in a clear button.",
+    good: "Friendly and conversion-minded. Every service card has its own call to action.",
+    cost: "The reference leans on statistics, awards and client logos, which are left out until Lotus has real ones to show.",
+  },
+  {
+    id: "8",
+    name: "System",
+    idea: "AI-forward, drawn from Maitri. A soft colour wash, a centred pill menu, monospace tags, heavy two-tone headlines and a live-looking diagram of how Lotus fits together.",
+    good: "Feels current and product-minded. The diagram explains the company at a glance.",
+    cost: "The most stylised of the set, so it may date faster than the calmer concepts.",
+  },
 ] as const;
 
 export type DesignId = (typeof designs)[number]["id"];

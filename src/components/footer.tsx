@@ -223,6 +223,105 @@ export function Footer({ design, ...logo }: LogoProps & { design: DesignId }) {
     );
   }
 
+  // 5 Strategy: a dark footer that opens with a two-tone line and a pill button.
+  if (design === "5") {
+    return (
+      <footer className="bg-deep text-white">
+        <div className="container-x py-16 sm:py-20">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <p className="max-w-2xl font-display text-[2rem] font-bold leading-[1.1] sm:text-[2.75rem]">
+              Engineering Digital Experiences. <span className="text-cyan">Enabling Business Growth.</span>
+            </p>
+            <Link href="/contact" className="inline-flex shrink-0 items-center gap-3 self-start rounded-full bg-white py-2 pl-6 pr-2 font-semibold text-navy hover:bg-cyan">
+              Talk to Our Experts
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy text-white">
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </Link>
+          </div>
+          <div className="mt-14 grid gap-12 border-t border-white/10 pt-12 lg:grid-cols-[1.2fr_2.8fr]">
+            <div>
+              <HomeLogo {...logo} dark />
+              <div className="mt-7">
+                <Contact dark />
+              </div>
+            </div>
+            <Columns dark />
+          </div>
+        </div>
+        <Legal dark />
+      </footer>
+    );
+  }
+
+  // 6 Blueprint: ruled cells on grid paper.
+  if (design === "6") {
+    return (
+      <footer className="paper border-t border-navy/15">
+        <div className="container-x py-14">
+          <div className="grid border border-navy/15 bg-white lg:grid-cols-[1.2fr_2.8fr]">
+            <div className="border-b border-navy/15 p-8 lg:border-b-0 lg:border-r">
+              <HomeLogo {...logo} dark={false} />
+              <p className="mt-6 font-mono text-[0.72rem] uppercase leading-relaxed tracking-[0.14em] text-navy/60">{site.tagline}</p>
+              <div className="mt-7">
+                <Contact dark={false} />
+              </div>
+            </div>
+            <div className="p-8">
+              <Columns dark={false} />
+            </div>
+          </div>
+        </div>
+        <Legal dark={false} />
+      </footer>
+    );
+  }
+
+  // 7 Partner: a white card on cream.
+  if (design === "7") {
+    return (
+      <footer className="cream">
+        <div className="container-x py-14">
+          <div className="grid gap-12 rounded-3xl border border-navy/10 bg-white p-8 sm:p-12 lg:grid-cols-[1.2fr_2.8fr]">
+            <div>
+              <HomeLogo {...logo} dark={false} />
+              <p className="mt-6 max-w-xs font-display text-lg font-bold leading-snug text-navy">{site.tagline}</p>
+              <div className="mt-7">
+                <Contact dark={false} />
+              </div>
+            </div>
+            <Columns dark={false} />
+          </div>
+        </div>
+        <Legal dark={false} />
+      </footer>
+    );
+  }
+
+  // 8 System: a colour wash with a monospace status line.
+  if (design === "8") {
+    return (
+      <footer className="wash border-t border-line">
+        <div className="container-x py-16">
+          <div className="grid gap-12 lg:grid-cols-[1.2fr_2.8fr]">
+            <div>
+              <HomeLogo {...logo} dark={false} />
+              <p className="mt-6 inline-flex items-center gap-2 rounded-md border border-cyan/40 bg-white px-2.5 py-1 font-mono text-[0.72rem] text-navy">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-cyan" />
+                {services.length} services · {products.length} products · {site.country}
+              </p>
+              <div className="mt-7">
+                <Contact dark={false} />
+              </div>
+            </div>
+            <Columns dark={false} />
+          </div>
+        </div>
+        <Legal dark={false} />
+      </footer>
+    );
+  }
+
   // 1 Signature
   return (
     <footer className="bg-deep text-white">
