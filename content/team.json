@@ -1,8 +1,8 @@
 [
-  { "name": "Samudra Man Bajracharya" },
-  { "name": "Prasanna Bajra Bajracharya" },
-  { "name": "Prajwol Ratna Bajracharya" },
-  { "name": "Ashok Nanda Bajracharya" },
-  { "name": "Surendra Man Bajracharya" },
-  { "name": "Mahesh Ratna Tuladhar" }
+  { "name": "Samudra Man Bajracharya", "role": "" },
+  { "name": "Prasanna Bajra Bajracharya", "role": "" },
+  { "name": "Prajwol Ratna Bajracharya", "role": "" },
+  { "name": "Ashok Nanda Bajracharya", "role": "" },
+  { "name": "Surendra Man Bajracharya", "role": "" },
+  { "name": "Mahesh Ratna Tuladhar", "role": "" }
 ]

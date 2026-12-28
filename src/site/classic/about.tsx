@@ -1,6 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 import { Reveal } from "@/components/reveal";
 import { CTASection, Icon, PageHero, SectionHeading, TextLink } from "@/components/ui";
+import { TeamGrid } from "@/components/team";
 import { products, site, team } from "@/lib/content";
 
 export function AboutPage() {
@@ -131,31 +131,7 @@ export function AboutPage() {
             />
           </Reveal>
           {team.length > 0 ? (
-            <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-              {team.map((m) => {
-                const words = m.name.split(" ");
-                const initials = `${words[0][0]}${words.length > 1 ? words[words.length - 1][0] : ""}`;
-                return (
-                  <li key={m.name} className="flex items-center gap-5 bg-white p-7">
-                    {m.photo ? (
-                      <img src={m.photo} alt={m.name} className="h-20 w-20 shrink-0 rounded-full object-cover" />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-navy font-display text-lg font-bold text-cyan"
-                      >
-                        {initials}
-                      </span>
-                    )}
-                    <div>
-                      <h3 className="text-xl font-bold leading-snug">{m.name}</h3>
-                      {m.role && <p className="mt-1 text-sm font-semibold text-purple">{m.role}</p>}
-                      {m.bio && <p className="mt-2 text-[0.95rem] leading-relaxed">{m.bio}</p>}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+            <TeamGrid card="rounded-2xl border border-line bg-white" />
           ) : (
             <div className="mt-10 flex flex-col gap-5 rounded-2xl border border-line bg-mist p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
               <p className="max-w-2xl text-lg leading-relaxed">

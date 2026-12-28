@@ -138,6 +138,36 @@ export function brandAsset(basename: string): string | null {
   return null;
 }
 
+/* ---------- Team (content/team.json, photos in public/team) ---------- */
+
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/**
+ * Team members with their photo and initials resolved. A photo set in
+ * team.json wins; otherwise a file in /public/team named after the person
+ * (samudra-man-bajracharya.jpg) is picked up automatically.
+ */
+export function getTeam(): (TeamMember & { initials: string })[] {
+  return team.map((m) => {
+    const words = m.name.trim().split(/\s+/);
+    let photo = m.photo || undefined;
+    if (!photo) {
+      const ext = ["jpg", "jpeg", "png", "webp"].find((e) => fs.existsSync(path.join(process.cwd(), "public", "team", `${slugify(m.name)}.${e}`)));
+      if (ext) photo = `/team/${slugify(m.name)}.${ext}`;
+    }
+    return {
+      ...m,
+      role: m.role?.trim() || undefined,
+      photo,
+      initials: `${words[0][0]}${words.length > 1 ? words[words.length - 1][0] : ""}`.toUpperCase(),
+    };
+  });
+}
+
 /* ---------- Design in use (content/theme.json) ---------- */
 
 /** The layout concept and colour theme in use. Read from disk so a change made on /designs shows without a restart. */

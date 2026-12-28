@@ -10,6 +10,7 @@ import { ContactForm } from "@/components/contact-form";
 import { InsightsExplorer } from "@/components/insights-explorer";
 import { Endorsement, ProductMark, ProductVisual } from "@/components/product";
 import Link from "@/components/site-link";
+import { TeamGrid } from "@/components/team";
 import { ButtonLink, Icon, JsonLd, TextLink } from "@/components/ui";
 import {
   careers,
@@ -165,29 +166,8 @@ export function AboutPage({ k }: P) {
           lead="Engineers, designers, marketers and consultants working as one team, from first conversation to long-term support."
         />
         {team.length > 0 ? (
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {team.map((m) => {
-              const words = m.name.split(" ");
-              return (
-                <li key={m.name} className={`${k.card} flex items-center gap-5 p-6`}>
-                  {m.photo ? (
-                    <img src={m.photo} alt={m.name} className="h-16 w-16 shrink-0 rounded-full object-cover" />
-                  ) : (
-                    <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-navy font-display font-bold text-cyan">
-                      {words[0][0]}
-                      {words.length > 1 ? words[words.length - 1][0] : ""}
-                    </span>
-                  )}
-                  <div>
-                    <h3 className="text-lg font-bold leading-snug">{m.name}</h3>
-                    {m.role && <p className="mt-1 text-sm font-semibold text-purple">{m.role}</p>}
-                    {m.bio && <p className="mt-2 text-[0.95rem] leading-relaxed">{m.bio}</p>}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
+            <TeamGrid card={k.card} />
+          ) : (
           <Note k={k} href="/contact" label="Talk to Our Experts">
             Want to know who you would be working with? Get in touch and we will introduce the people who would lead
             your project.

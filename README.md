@@ -28,7 +28,7 @@ All company content lives in `/content`:
 | `services.json` | Service list and each service detail page |
 | `products.json` | Product portfolio. Add an object to add a product and its page |
 | `industries.json` | Industries and each industry page |
-| `team.json` | Leadership and team (`name`, and optionally `role`, `bio`, `photo`) |
+| `team.json` | Leadership and team (`name`, `role` for the company title, optional `bio`). Photos go in `public/team`, named after the person; see the note in that folder |
 | `work.json` | Client projects shown on Our Work |
 | `partnerships.json` | Strategic partnerships shown on Our Work |
 | `testimonials.json` | Client testimonials (`quote`, `name`, `role`, `company`) |
