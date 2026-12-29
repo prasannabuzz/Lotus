@@ -1,8 +1,8 @@
 /*
- * Design themes. Design A is the default and needs no overrides: its values
- * are the ones in globals.css. Each theme below changes colours, heading type
- * and corner shapes only, so every page works in every theme.
- * To add a theme: add a block here and an entry in src/lib/themes.ts.
+ * Theme plumbing and layout-concept helpers.
+ * The colour themes themselves (palette, heading typeface, corner shapes for
+ * each concept) are defined in src/lib/themes.ts and written into the page
+ * by the root layout, so they are not listed here.
  */
 
 :root {
@@ -11,67 +11,11 @@
   --theme-button-radius: var(--radius-md);
 }
 
-/* B. Graphite: near-black, teal accent, square corners */
-[data-theme="b"] {
-  --color-deep: #090b10;
-  --color-navy: #12161f;
-  --color-blue: #1f6feb;
-  --color-cyan: #19d3c5;
-  --color-purple: #0b7f78;
-  --color-mist: #f4f5f7;
-  --color-body: #4a5261;
-  --color-line: #dfe2e8;
-  --theme-display: var(--font-manrope);
-  --theme-heading-spacing: -0.035em;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 3px;
-  --radius-2xl: 4px;
-  --theme-button-radius: 2px;
-}
-
-/* C. Violet Bloom: purple-led, pills and soft panels */
-[data-theme="c"] {
-  --color-deep: #130b2e;
-  --color-navy: #1d1245;
-  --color-blue: #6d3df0;
-  --color-cyan: #4fd8f5;
-  --color-purple: #b02bd9;
-  --color-mist: #f8f6fd;
-  --color-body: #5a5672;
-  --color-line: #e6e0f3;
-  --theme-display: var(--font-sora);
-  --theme-heading-spacing: -0.03em;
-  --radius-md: 0.75rem;
-  --radius-xl: 1.25rem;
-  --radius-2xl: 1.75rem;
-  --theme-button-radius: 9999px;
-}
-
-/* D. Boardroom: serif headings, slate blue, warm paper */
-[data-theme="d"] {
-  --color-deep: #0d1b2e;
-  --color-navy: #14263f;
-  --color-blue: #1a5fcc;
-  --color-cyan: #7cc4f0;
-  --color-purple: #1a5fcc;
-  --color-mist: #f6f4ef;
-  --color-body: #4e5866;
-  --color-line: #e2ded5;
-  --theme-display: var(--font-fraunces);
-  --theme-heading-spacing: -0.01em;
-  --radius-md: 3px;
-  --radius-lg: 3px;
-  --radius-xl: 4px;
-  --radius-2xl: 6px;
-  --theme-button-radius: 3px;
-}
-
-[data-theme="d"] .grid-lines {
+/* Concept 1's Boardroom and Graphite themes quieten the background grid. */
+[data-theme="d"] [data-design="1"] .grid-lines {
   background-image: none;
 }
-
-[data-theme="b"] .grid-lines {
+[data-theme="b"] [data-design="1"] .grid-lines {
   background-size: 96px 96px;
 }
 
@@ -107,15 +51,18 @@
 
 /* ---------- Layout concept helpers ---------- */
 
-/* Button shape per concept */
-[data-design="3"] .btn,
-[data-design="5"] .btn,
-[data-design="7"] .btn,
-[data-design="8"] .btn {
-  border-radius: 9999px;
+/* Button shape per concept. A theme with its own corner shape overrides this. */
+[data-design="3"],
+[data-design="5"],
+[data-design="7"],
+[data-design="8"],
+[data-design="11"],
+[data-design="12"] {
+  --theme-button-radius: 9999px;
 }
-[data-design="6"] .btn {
-  border-radius: 0;
+[data-design="6"],
+[data-design="10"] {
+  --theme-button-radius: 0px;
 }
 [data-design="5"] .btn-primary,
 [data-design="7"] .btn-primary {
@@ -156,7 +103,6 @@
 
 /* ---------- Concept 10, Bold: boxed buttons with a hard shadow ---------- */
 [data-design="10"] .btn {
-  border-radius: 0;
   border: 2px solid var(--color-navy);
   box-shadow: 4px 4px 0 var(--color-navy);
   transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
@@ -177,9 +123,6 @@
 .chapter-label::before {
   counter-increment: chapter;
   content: "Chapter " counter(chapter, decimal-leading-zero) " \2014\00a0";
-}
-[data-design="11"] .btn {
-  border-radius: 9999px;
 }
 
 /* ---------- Concept 12, Aurora: dark on every page ----------
@@ -215,9 +158,6 @@
 [data-design="12"] .text-purple {
   color: color-mix(in srgb, var(--color-purple) 45%, white);
 }
-[data-design="12"] .btn {
-  border-radius: 9999px;
-}
 [data-design="12"] .btn-outline {
   border-color: rgb(255 255 255 / 0.3);
   color: #fff;
@@ -239,4 +179,11 @@
 }
 [data-design="12"] .brand-light .bg-white {
   background-color: #fff;
+}
+
+/* While a previewed theme is being switched in, change colours at once instead of fading each element. */
+html[data-instant] *,
+html[data-instant] *::before,
+html[data-instant] *::after {
+  transition: none !important;
 }

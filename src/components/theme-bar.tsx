@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { conceptSegment, designs, type DesignId } from "@/lib/designs";
-import { PREVIEW_KEY, isThemeId, themes, type ThemeId } from "@/lib/themes";
+import { PREVIEW_KEY, isThemeId, themesFor, type ThemeId } from "@/lib/themes";
 import Link, { useConceptPrefix, useSitePath } from "./site-link";
 
 const EVENT = "lotus-theme-change";
@@ -30,7 +30,11 @@ export function setPreview(theme: ThemeId | null, fallback: ThemeId) {
     if (theme) sessionStorage.setItem(PREVIEW_KEY, theme);
     else sessionStorage.removeItem(PREVIEW_KEY);
   } catch {}
-  document.documentElement.dataset.theme = theme ?? fallback;
+  const root = document.documentElement;
+  // Switch colours at once rather than fading every element.
+  root.dataset.instant = "1";
+  root.dataset.theme = theme ?? fallback;
+  setTimeout(() => delete root.dataset.instant, 80);
   window.dispatchEvent(new Event(EVENT));
 }
 
@@ -78,7 +82,7 @@ export function ThemeBar({ design, theme }: { design: DesignId; theme: ThemeId }
         </span>
         <span className="inline-flex items-center gap-1.5">
           Colours
-          {themes.map((t) => (
+          {themesFor(layout).map((t) => (
             <button
               key={t.id}
               type="button"

@@ -50,7 +50,7 @@ Because content is plain JSON and Markdown in the repository, a Git-based CMS (f
 
 ## Designs: layouts and colours
 
-The site has twelve **layout concepts** and four **colour themes**. They are chosen separately, and any theme works with any layout.
+The site has twelve **layout concepts**. Each concept has its own four **colour themes** (A to D), and a theme sets the colour palette, the heading typeface and the corner shapes. Theme A is always the Lotus logo colours.
 
 | Concept | Layout |
 |---|---|
@@ -82,8 +82,9 @@ The site has twelve **layout concepts** and four **colour themes**. They are cho
 | `src/site/kit.ts` | The set of building blocks a concept must supply |
 | `src/site/kits/` | One file per concept: its homepage and its version of every block |
 | `src/components/header.tsx`, `footer.tsx` | Header and footer, with a layout per concept |
-| `src/app/themes.css`, `src/lib/themes.ts` | Colour themes |
+| `src/lib/themes.ts` | Colour themes: the palettes, typefaces and corner shapes, and which four each concept offers. The page styles are generated from this file |
+| `src/app/themes.css` | Theme plumbing and per-concept style helpers |
 
-To add a layout concept: add it to `src/lib/designs.ts`, write a kit in `src/site/kits/`, register it in `src/site/kits/index.ts`, and add header and footer variants. To add a colour theme: add a block to `src/app/themes.css` and an entry to `src/lib/themes.ts`.
+To add a layout concept: add it to `src/lib/designs.ts`, write a kit in `src/site/kits/`, register it in `src/site/kits/index.ts`, and add header and footer variants. To change a concept's themes, edit its row in `sets` in `src/lib/themes.ts`; to add a palette, add it to `palettes` in the same file.
 
 Once a layout is chosen for good, the others can be deleted: remove their kit files and entries, and the `src/app/[concept]` preview routes.
